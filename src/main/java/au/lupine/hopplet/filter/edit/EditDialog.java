@@ -114,6 +114,12 @@ public final class EditDialog {
                 String input = view.getText("filter_input");
                 if (input == null) return;
 
+                int maxLength = EditTarget.maxInputLength();
+                if (input.length() > maxLength) {
+                    open(player, target, input.substring(0, maxLength), EditTarget.inputTooLongMessage(maxLength));
+                    return;
+                }
+
                 Component result;
                 try {
                     Compiler.compile(input);
@@ -135,6 +141,12 @@ public final class EditDialog {
             .action(DialogAction.customClick((view, audience) -> {
                 String input = view.getText("filter_input");
                 if (input == null) return;
+
+                int maxLength = EditTarget.maxInputLength();
+                if (input.length() > maxLength) {
+                    open(player, target, input.substring(0, maxLength), EditTarget.inputTooLongMessage(maxLength));
+                    return;
+                }
 
                 target.edit(input, player);
                 playSound(target.location(), Sound.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, 0.75F, 1.25F, 1.5F);
